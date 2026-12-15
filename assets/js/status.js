@@ -1,9 +1,13 @@
 // Selo "Aberto agora" — horário de São Paulo, sexta e sábado das 20h30 às 4h.
-// Inclui regra automática de recesso de fim de ano (24/12/2026 até 15/01/2027 às 20h30).
+// Inclui agenda especial de fim de ano (quarta 23/12 aberta, fechado no Natal 25/12, última noite sáb. 26/12, recesso de 27/12 4h até 15/01 20h30).
 (function () {
   const ABRE = 20 * 60 + 30;
   const FECHA = 4 * 60;
-  const RECESSO_INICIO = 20261224;
+  const QUARTA_EXTRA = 20261223;
+  const POS_QUARTA = 20261224;
+  const NATAL = 20261225;
+  const ULTIMA_NOITE = 20261226;
+  const RECESSO_INICIO = 20261227;
   const RECESSO_VOLTA = 20270115;
 
   function agoraSP() {
@@ -25,8 +29,23 @@
 
   function estado() {
     const { dia, min, dataNum } = agoraSP();
-    if (dataNum >= RECESSO_INICIO && dataNum < RECESSO_VOLTA) {
+    if ((dataNum === RECESSO_INICIO && min >= FECHA) || (dataNum > RECESSO_INICIO && dataNum < RECESSO_VOLTA)) {
       return { state: "recess", text: "Em recesso · Voltamos 15/01 às 20h30", curto: "Recesso · Volta 15/01" };
+    }
+    if (dataNum === RECESSO_INICIO && min < FECHA) {
+      return { state: "open", text: "Aberto agora · até 4h", curto: "Aberto · até 4h" };
+    }
+    if (dataNum === NATAL) {
+      return { state: "closed", text: "Fechado no Natal · Abrimos sáb. 26/12 às 20h30", curto: "Abrimos sáb. 26/12" };
+    }
+    if (dataNum === ULTIMA_NOITE && min < FECHA) {
+      return { state: "today", text: "Hoje tem! Abrimos às 20h30", curto: "Hoje às 20h30" };
+    }
+    if ((dataNum === QUARTA_EXTRA && min >= ABRE) || (dataNum === POS_QUARTA && min < FECHA)) {
+      return { state: "open", text: "Aberto agora · até 4h", curto: "Aberto · até 4h" };
+    }
+    if (dataNum === QUARTA_EXTRA && min < ABRE) {
+      return { state: "today", text: "Hoje tem! Abrimos às 20h30", curto: "Hoje às 20h30" };
     }
     const noiteDeFesta = dia === 5 || dia === 6;
     const madrugadaDepois = (dia === 6 || dia === 0) && min < FECHA;
