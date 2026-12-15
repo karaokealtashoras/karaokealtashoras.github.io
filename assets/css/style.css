@@ -154,6 +154,31 @@ ul { margin: 0; padding: 0; list-style: none; }
   content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid currentColor; animation: pulse 1.6s ease-out infinite;
 }
 .status[data-state="today"] { color: #d7b4ff; border-color: rgba(123,63,228,.5); background: rgba(123,63,228,.14); }
+.status[data-state="recess"] { color: var(--yellow); border-color: rgba(255,201,77,.45); background: rgba(255,201,77,.12); }
+
+/* ---------- Aviso de recesso ---------- */
+.recess-banner {
+  display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%;
+  padding: 12px 18px; margin-bottom: 18px; border-radius: 16px;
+  background: linear-gradient(90deg, rgba(0,150,212,.18), rgba(187,88,162,.22));
+  border: 1px solid rgba(187,88,162,.48);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px -16px rgba(187,88,162,.55);
+  font-size: 13px; line-height: 1.45; color: var(--text);
+}
+.recess-banner[hidden] { display: none; }
+.recess-banner__icon {
+  width: 34px; height: 34px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: rgba(255,201,77,.14); border: 1px solid rgba(255,201,77,.4); color: var(--yellow);
+}
+.recess-banner__body { display: flex; flex-direction: column; gap: 2px; }
+.recess-banner__tag {
+  font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--yellow);
+}
+.recess-banner__text { color: var(--text); }
+.recess-banner__text strong { color: #fff; font-weight: 800; }
+.menu-page .recess-banner { width: 100%; margin: 0 0 20px; }
 @keyframes pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
 
 /* ---------- Hero ---------- */
@@ -420,6 +445,7 @@ textarea.input { min-height: 88px; resize: vertical; }
 }
 
 @media (max-width: 600px) {
+  .recess-banner { padding: 10px 14px; font-size: 12px; }
   .nav__cta .btn { display: none; }
   .nav__logo img { height: 34px; }
   .hero__actions .btn { width: 100%; }
